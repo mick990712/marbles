@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  font-family: "Noto Serif TC", "PMingLiU", "DFKai-SB", serif;
+  color: #1e2022;
+  background: #e4ded2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { background: radial-gradient(ellipse at 50% 12%, #f5f0e7 0, #e4ded2 78%); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .46; }
+
+.game-shell {
+  width: min(100%, 560px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(10px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+.topbar { flex: 0 0 auto; display: grid; grid-template-columns: 140px 1fr 38px; gap: 8px; align-items: center; min-height: 74px; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand h1 { margin: 0; font-size: 19px; letter-spacing: .12em; }
+.brand p { margin: 3px 0 0; color: #6b7074; font-size: 10px; letter-spacing: .12em; }
+.seal { display: grid; place-items: center; width: 35px; height: 35px; color: #efe9dd; background: #c93b2b; font-size: 20px; }
+.icon-button { height: 34px; border: 1px solid #6b7074; background: transparent; border-radius: 2px; }
+.hud { min-width: 0; font-size: 11px; }
+.hud-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 5px; line-height: 1.65; }
+.harmony { color: #2f6b7e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.action-row { display: flex; gap: 4px; margin-top: 4px; }
+.action-row button { padding: 3px 6px; border: 1px solid #88837a; background: rgba(239,233,221,.8); font-size: 10px; white-space: nowrap; }
+.action-row button:first-child { color: #a52e24; border-color: #c93b2b; }
+.hud small { display: block; min-height: 14px; margin-top: 2px; color: #6b7074; font-size: 9px; }
+.board-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: grid; place-items: center; }
+#game-canvas { display: block; width: min(100%, calc((100dvh - 122px) * .5625)); height: auto; max-height: calc(100dvh - 122px); aspect-ratio: 9 / 16; border: 1px solid rgba(30,32,34,.35); box-shadow: 0 8px 26px rgba(30,32,34,.1); touch-action: none; user-select: none; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.card { width: min(90%, 420px); padding: 24px; text-align: center; border: 1px solid rgba(30,32,34,.45); background: rgba(239,233,221,.96); box-shadow: 0 8px 30px rgba(30,32,34,.16); pointer-events: auto; }
+.card h2 { margin: 5px 0 9px; font-size: 28px; letter-spacing: .12em; }
+.card p { font-size: 13px; line-height: 1.75; }
+.eyebrow { color: #c93b2b; font-size: 11px !important; letter-spacing: .18em; }
+.primary { padding: 9px 28px; color: #efe9dd; border: 1px solid #1e2022; background: #1e2022; letter-spacing: .1em; }
+.fine { color: #6b7074; font-size: 10px !important; }
+.reward-card { width: min(94%, 460px); padding: 18px; }
+.choice-list { display: grid; gap: 8px; margin-top: 14px; }
+.choice { padding: 10px 12px; text-align: left; border: 1px solid #9a9285; background: rgba(255,253,247,.7); }
+.choice:hover { border-color: #c93b2b; background: #fffaf0; }
+.choice strong, .choice span { display: block; }
+.choice strong { margin-bottom: 4px; color: #1e2022; font-size: 14px; }
+.choice span { color: #6b7074; font-size: 11px; line-height: 1.5; }
+.recommend-badge { display: inline-block; margin-left: 8px; padding: 1px 5px; color: #efe9dd; background: #3e6e4f; font-size: 9px; font-style: normal; vertical-align: 1px; }
+.compact { width: min(90%, 370px); }
+.controls-hint { flex: 0 0 auto; min-height: 25px; padding-top: 6px; text-align: center; color: #6b7074; font-size: 10px; letter-spacing: .03em; }
+
+@media (max-width: 420px) {
+  .game-shell { padding-left: 6px; padding-right: 6px; }
+  .topbar { grid-template-columns: 112px 1fr 34px; gap: 4px; min-height: 70px; }
+  .brand { gap: 5px; }
+  .brand h1 { font-size: 16px; }
+  .brand p { font-size: 8px; }
+  .seal { width: 30px; height: 30px; }
+  .hud { font-size: 9px; }
+  .action-row button { padding: 3px 4px; font-size: 9px; }
+  .controls-hint { font-size: 8px; }
+  #game-canvas { width: min(100%, calc((100dvh - 115px) * .5625)); max-height: calc(100dvh - 115px); }
+}
